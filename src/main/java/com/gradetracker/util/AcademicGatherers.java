@@ -83,9 +83,12 @@ public class AcademicGatherers {
                 .gather(Gatherers.mapConcurrent(3, student -> {
                     String classification = student.gpa() >= 3.5 ? "Honours"
                             : student.gpa() >= 2.0 ? "Standard" : "Probation";
+                    Thread t = Thread.currentThread();
+                    String threadLabel = t.isVirtual()
+                            ? "VT-" + t.threadId()
+                            : t.getName();
                     return "%s → %s (by %s)".formatted(
-                            student.name(), classification,
-                            Thread.currentThread().getName());
+                            student.name(), classification, threadLabel);
                 }))
                 .forEach(s -> System.out.println("    " + s));
     }

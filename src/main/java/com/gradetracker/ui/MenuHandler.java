@@ -1,5 +1,6 @@
 package com.gradetracker.ui;
 
+import com.gradetracker.model.Module;
 import com.gradetracker.model.*;
 import com.gradetracker.service.*;
 import com.gradetracker.util.*;
