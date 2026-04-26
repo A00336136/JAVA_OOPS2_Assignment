@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java OOP2 Assignment - 10 Minute Screencast Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .timeline-container {
+            padding: 40px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #667eea;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 52%;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 52%;
+            margin-right: 0;
+            text-align: left;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+            top: 0;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid #764ba2;
+        }
+        
+        .timeline-content:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .time {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-item:nth-child(even) .time {
+            color: #764ba2;
+        }
+        
+        .feature-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .feature-description {
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 12px 0;
+            border-left: 4px solid #61dafb;
+        }
+        
+        .proof {
+            background: #e8f5e9;
+            padding: 12px;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            color: #2e7d32;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+        
+        .demo-steps {
+            background: #fff3e0;
+            padding: 15px;
+            border-left: 4px solid #ff9800;
+            border-radius: 4px;
+            color: #e65100;
+            margin: 12px 0;
+        }
+        
+        .step {
+            margin: 8px 0;
+        }
+        
+        .step::before {
+            content: '→ ';
+            font-weight: bold;
+            color: #ff9800;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .fundamental {
+            background: #c3e9ff;
+            color: #0277bd;
+        }
+        
+        .advanced {
+            background: #f8bbd0;
+            color: #c2185b;
+        }
+        
+        .extra {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+        
+        .summary-box {
+            background: #eceff1;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border-left: 4px solid #00bcd4;
+        }
+        
+        .summary-box h2 {
+            color: #00695c;
+            margin-bottom: 15px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .quick-navigation {
+            position: sticky;
+            top: 20px;
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quick-navigation h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .quick-nav-list {
+            list-style: none;
+        }
+        
+        .quick-nav-list li {
+            margin: 8px 0;
+        }
+        
+        .quick-nav-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+        
+        .quick-nav-list a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .pro-tip {
+            background: #f3e5f5;
+            padding: 15px;
+            border-left: 4px solid #9c27b0;
+            border-radius: 4px;
+            color: #4a148c;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+        
+        .pro-tip::before {
+            content: '💡 Pro Tip: ';
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 10px;
+            }
+            
+            .timeline-item::before {
+                left: 10px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 50px;
+                margin-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                border-left: 4px solid #667eea;
+                border-right: none;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .timeline-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 Java OOP2 Assignment</h1>
+            <p>Complete 10-Minute Screencast Guide with Code Logic & Proofs</p>
+            <p style="font-size: 0.95em; margin-top: 15px;">Student: Absar Ahammad Shaik | ID: A00336136</p>
+        </header>
+        
+        <div class="timeline-container">
+            
+            <!-- INTRODUCTION -->
+            <div class="timeline">
+                
+                <!-- MIN 0:00-0:30: Introduction -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 0:00-0:30 (30 seconds)</div>
+                        <div class="feature-title">🎬 Introduction & Project Overview</div>
+                        <div class="category-badge fundamental">CONTEXT</div>
+                        <div class="feature-description">
+                            Show the project structure and explain what the Student Grade Manager application does. 
+                            This is a comprehensive OOP2 feature showcase demonstrating modern Java concepts.
+                        </div>
+                        <div class="code-block">
+Student Grade Manager
+├── 8 Fundamentals (F1-F8)
+├── 5 Advanced Features (A1-A5)
+└── 2 Extra Credit (E1-E2)
+                        </div>
+                        <div class="demo-steps">
+                            <div class="step">Open IDE and show project structure</div>
+                            <div class="step">Highlight ExamTrackerApp.java as main entry point</div>
+                            <div class="step">Navigate to MenuHandler to show interactive menu</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MIN 0:30-1:15: F1 Sorting -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 0:30-1:15 (45 seconds)</div>
+                        <div class="feature-title">F1️⃣ Sorting: Comparator & thenComparing()</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #1</div>
+                        <div class="feature-description">
+                            Demonstrate complex sorting using Comparator chains. Shows sorting by multiple criteria 
+                            (programme, then name, reversed GPA).
+                        </div>
+                        <div class="code-block">
+// Sort by programme THEN by name (chained)
+.sorted(Comparator.comparing(Student::programme)
+    .thenComparing(Student::name))
+
+// Sort by score descending (reversed)
+.sorted(Comparator.comparingDouble(Result::score)
+    .reversed()
+    .thenComparing(Result::studentId))
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Sorting" option. Shows leaderboard sorted by GPA descending, 
+                            and top scorers for EX001 sorted by score with grades.
+                        </div>
+                        <div class="pro-tip">Comparator chains are evaluated left-to-right. thenComparing() is a secondary sort criterion.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 1:15-2:00: F2 Lambdas -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 1:15-2:00 (45 seconds)</div>
+                        <div class="feature-title">F2️⃣ Lambdas: Functional Interfaces (Consumer, Predicate, Supplier, Function)</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #2</div>
+                        <div class="feature-description">
+                            Demonstrate all four functional interfaces with concrete examples. Each interface 
+                            is pre-defined as a static final field for reusability.
+                        </div>
+                        <div class="code-block">
+// Consumer: prints student card
+Consumer&lt;Student&gt; PRINT = s -&gt; 
+    System.out.printf("[%s] %s | GPA %.2f%n", 
+        s.id(), s.name(), s.gpa());
+
+// Predicate: filter honour roll students
+Predicate&lt;Student&gt; IS_HONOUR = s -&gt; s.gpa() >= 3.5;
+
+// Supplier: generate default student
+Supplier&lt;Student&gt; DEFAULT = () -&gt; 
+    new Student("STU000", "Unknown", "General", null, 0.0);
+
+// Function: convert score to grade
+Function&lt;Double, Grade&gt; SCORE_TO_GRADE = Grade::fromScore;
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Lambdas" option. Shows:<br>
+                            1) Consumer printing all students<br>
+                            2) Predicate filtering honour roll + probation<br>
+                            3) Supplier creating fallback student<br>
+                            4) Function converting scores to grades<br>
+                            5) Predicate composition with negate(), or()
+                        </div>
+                        <div class="pro-tip">All 4 functional interfaces are used in streams for flexible data processing.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 2:00-2:45: F3 Terminal Operations -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 2:00-2:45 (45 seconds)</div>
+                        <div class="feature-title">F3️⃣ Stream Terminal Operations (min, max, count, find*, match*)</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #3</div>
+                        <div class="feature-description">
+                            Demonstrate all 7 terminal operations that reduce a stream to a single result. 
+                            These operations are final in the chain and produce output.
+                        </div>
+                        <div class="code-block">
+// min/max: find extreme values
+Optional&lt;Result&gt; lowest = results.stream()
+    .min(Comparator.comparingDouble(Result::score));
+
+// count: total results for assessment
+long count = results.stream()
+    .filter(r -&gt; r.assessmentId().equals("EX001"))
+    .count();
+
+// findFirst/findAny: get single element
+Optional&lt;Student&gt; first = students.stream()
+    .filter(s -&gt; s.programme().equals("SWD"))
+    .findFirst();
+
+// allMatch/anyMatch/noneMatch: boolean predicates
+boolean allPass = results.stream()
+    .allMatch(r -&gt; r.score() >= 40);
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Terminal Operations". Shows:<br>
+                            1) Lowest & highest scores<br>
+                            2) Count of results per assessment<br>
+                            3) First SWD student & any high GPA student<br>
+                            4) Boolean checks: all pass, any distinction, no zero GPA
+                        </div>
+                        <div class="pro-tip">Terminal operations consume the stream. Once called, the stream is exhausted.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 2:45-3:30: F4 Collectors -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 2:45-3:30 (45 seconds)</div>
+                        <div class="feature-title">F4️⃣ Collectors (toMap, groupingBy, partitioningBy, averaging)</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #4</div>
+                        <div class="feature-description">
+                            Demonstrate advanced collectors for transforming streams into collections. 
+                            Shows aggregation and grouping patterns.
+                        </div>
+                        <div class="code-block">
+// toMap: student ID → Student lookup
+Map&lt;String, Student&gt; lookup = students.stream()
+    .collect(Collectors.toMap(Student::id, s -&gt; s));
+
+// groupingBy: group students by programme
+Map&lt;String, List&lt;Student&gt;&gt; byProg = students.stream()
+    .collect(Collectors.groupingBy(Student::programme));
+
+// partitioningBy: split into pass/fail
+Map&lt;Boolean, List&lt;Result&gt;&gt; passFail = results.stream()
+    .collect(Collectors.partitioningBy(r -&gt; r.score() >= 40));
+
+// groupingBy + averaging: avg score per assessment
+Map&lt;String, Double&gt; avgScores = results.stream()
+    .collect(Collectors.groupingBy(
+        Result::assessmentId,
+        Collectors.averagingDouble(Result::score)));
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Collectors". Shows:<br>
+                            1) Student lookup map<br>
+                            2) Students grouped by programme with details<br>
+                            3) Headcount per programme<br>
+                            4) Pass/Fail partition counts<br>
+                            5) Average score per assessment
+                        </div>
+                        <div class="pro-tip">Collectors are the toolkit for transforming stream results into useful data structures.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 3:30-4:15: F5 Intermediate Operations -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 3:30-4:15 (45 seconds)</div>
+                        <div class="feature-title">F5️⃣ Stream Intermediate Operations (filter, map, distinct, limit, sorted)</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #5</div>
+                        <div class="feature-description">
+                            Demonstrate operations that transform one stream into another (lazy evaluation). 
+                            These don't execute until a terminal operation is called.
+                        </div>
+                        <div class="code-block">
+// filter: keep only high GPA students
+students.stream()
+    .filter(s -&gt; s.gpa() >= 3.5)  // intermediate
+
+// map: extract just names
+    .map(Student::name)             // intermediate
+
+// sorted + limit: top 3 by GPA
+students.stream()
+    .sorted(Comparator.comparingDouble(Student::gpa).reversed())
+    .limit(3)
+    .toList();  // terminal
+
+// distinct: unique programmes
+students.stream()
+    .map(Student::programme)
+    .distinct()                     // intermediate
+    .toList();  // terminal
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Intermediate Operations". Shows:<br>
+                            1) Honour roll names (filter+map+sorted)<br>
+                            2) Unique programmes (distinct)<br>
+                            3) Top 3 students by GPA (limit)<br>
+                            4) Assessments with fails (filter+distinct+sorted)
+                        </div>
+                        <div class="pro-tip">Intermediate operations are lazy—nothing happens until you call a terminal operation.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 4:15-5:00: F6 Switch Expressions & Pattern Matching -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 4:15-5:00 (45 seconds)</div>
+                        <div class="feature-title">F6️⃣ Switch Expressions + Pattern Matching (Guarded Patterns)</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #6</div>
+                        <div class="feature-description">
+                            Demonstrate switch expressions with pattern matching and guard conditions on sealed types. 
+                            Modern alternative to if-else chains.
+                        </div>
+                        <div class="code-block">
+// Pattern matching with guards on sealed interface
+String describe(Assessment a) {
+    return switch (a) {
+        case Exam e when e.durationMinutes() > 90 -&gt;
+            "[EXAM-LONG] " + e.id() + " (" + e.durationMinutes() + " mins)";
+        
+        case Exam e -&gt;
+            "[EXAM] " + e.id() + " (" + e.durationMinutes() + " mins)";
+        
+        case Assignment a when a.maxMarks() >= 100 -&gt;
+            "[ASSIGN-MAJOR] " + a.id() + " (100+ marks)";
+        
+        case Assignment a -&gt;
+            "[ASSIGN] " + a.id();
+        
+        case LabWork lb -&gt;
+            "[LAB] " + lb.id() + " in " + lb.labRoom();
+    };
+}
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Switch Expressions" option. Shows:<br>
+                            1) Descriptions with different prefixes based on type & guards<br>
+                            2) Weighting factors (50%, 35%, 30%, 15%, 10%)<br>
+                            3) Urgency levels (HIGH, MEDIUM, LOW)
+                        </div>
+                        <div class="pro-tip">Sealed types + pattern matching ensures exhaustive coverage—compiler checks all cases.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 5:00-5:45: F7 Sealed Classes & Records -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 5:00-5:45 (45 seconds)</div>
+                        <div class="feature-title">F7️⃣ Sealed Classes: Sealed Interface + Records</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #7</div>
+                        <div class="feature-description">
+                            Demonstrate sealed interface with three record implementations. Shows immutability 
+                            and restricted inheritance.
+                        </div>
+                        <div class="code-block">
+// Sealed interface: only Exam, Assignment, LabWork permitted
+public sealed interface Assessment 
+    permits Exam, Assignment, LabWork {
+    String id();
+    String moduleCode();
+    LocalDate date();
+    
+    default String type() {
+        return this.getClass().getSimpleName();
+    }
+}
+
+// Record implementations (immutable data carriers)
+public record Exam(String id, String moduleCode, LocalDate date, 
+    LocalTime startTime, int durationMinutes, String venue) 
+    implements Assessment { }
+
+public record Assignment(String id, String moduleCode, 
+    LocalDate date, double maxMarks) 
+    implements Assessment { }
+
+public record LabWork(String id, String moduleCode, 
+    LocalDate date, String labRoom) 
+    implements Assessment { }
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Sealed Classes" option. Shows:<br>
+                            1) Assessment hierarchy with three concrete types<br>
+                            2) Each record displays its unique properties<br>
+                            3) Pattern matching exhaustively covers all cases<br>
+                            4) Immutability ensures data integrity
+                        </div>
+                        <div class="pro-tip">Records automatically generate equals(), hashCode(), toString(). Sealed interfaces ensure only permitted types exist.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 5:45-6:30: F8 Date/Time API -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 5:45-6:30 (45 seconds)</div>
+                        <div class="feature-title">F8️⃣ Date/Time API: LocalDate, Period, Duration, DateTimeFormatter</div>
+                        <div class="category-badge fundamental">FUNDAMENTAL #8</div>
+                        <div class="feature-description">
+                            Demonstrate modern date/time handling replacing old Date/Calendar. Shows formatting, 
+                            parsing, and temporal calculations.
+                        </div>
+                        <div class="code-block">
+// LocalDate & LocalTime
+LocalDate today = LocalDate.now();
+LocalTime examStart = LocalTime.of(09, 30);
+
+// Period: years/months/days between two dates
+Period enrolmentPeriod = Period.between(enrollDate, today);
+System.out.println(enrolmentPeriod.getYears() + " years, " 
+    + enrolmentPeriod.getMonths() + " months");
+
+// Duration: exam end time calculation
+LocalTime examEnd = examStart.plus(Duration.ofMinutes(120));
+
+// DateTimeFormatter: custom formatting
+DateTimeFormatter fmt = 
+    DateTimeFormatter.ofPattern("dd MMMM yyyy");
+System.out.println(date.format(fmt));
+
+// ChronoUnit: days until assessment
+long daysAway = ChronoUnit.DAYS.between(today, assessmentDate);
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Date/Time API" option. Shows:<br>
+                            1) Current date/time formatted beautifully<br>
+                            2) Days until each assessment<br>
+                            3) Student enrolment periods with years/months/days<br>
+                            4) Exam timetable with calculated end times<br>
+                            5) Assessments due in next 7 days
+                        </div>
+                        <div class="pro-tip">Always use java.time (LocalDate, LocalDateTime) instead of Date. It's immutable and thread-safe.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 6:30-7:15: A1 Concurrency -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 6:30-7:15 (45 seconds)</div>
+                        <div class="feature-title">A1️⃣ Concurrency: ExecutorService, Callable, Future, invokeAll()</div>
+                        <div class="category-badge advanced">ADVANCED #1</div>
+                        <div class="feature-description">
+                            Demonstrate parallel processing using thread pools. Shows submitting tasks, 
+                            waiting for results, and handling multiple futures.
+                        </div>
+                        <div class="code-block">
+// Create fixed thread pool (3 threads)
+ExecutorService executor = Executors.newFixedThreadPool(3);
+
+// Callable task: compute average score for assessment
+Callable&lt;String&gt; task = () -&gt; {
+    Thread.sleep(200); // simulate work
+    double avg = results.stream()
+        .filter(r -&gt; r.assessmentId().equals(id))
+        .mapToDouble(Result::score)
+        .average()
+        .orElse(0.0);
+    return "Assessment " + id + ": avg = " + avg;
+};
+
+// Submit task and get Future
+Future&lt;String&gt; future = executor.submit(task);
+
+// Collect multiple futures with invokeAll()
+List&lt;Callable&lt;String&gt;&gt; tasks = assessmentIds.stream()
+    .map(this::gradeDistributionTask)
+    .toList();
+List&lt;Future&lt;String&gt;&gt; futures = executor.invokeAll(tasks);
+
+// Get results (blocks until complete)
+for (Future&lt;String&gt; f : futures) {
+    System.out.println(f.get()); // get() blocks
+}
+
+executor.shutdown();
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Concurrency" option. Shows:<br>
+                            1) FixedThreadPool with 3 threads processing tasks<br>
+                            2) Average score calculation for each assessment (parallel)<br>
+                            3) Top student for each assessment (parallel)<br>
+                            4) Grade distribution for each assessment (using invokeAll)<br>
+                            5) Thread names shown in output (pool-1-thread-1, etc.)
+                        </div>
+                        <div class="pro-tip">ExecutorService manages threads. Don't create threads manually! Future.get() blocks—use timeout to prevent hangs.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 7:15-8:00: A2 NIO2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 7:15-8:00 (45 seconds)</div>
+                        <div class="feature-title">A2️⃣ NIO2: Files API (write, readAllLines, walk, copy, createDirectories)</div>
+                        <div class="category-badge advanced">ADVANCED #2</div>
+                        <div class="feature-description">
+                            Demonstrate modern file I/O using NIO2 Path and Files APIs. Shows writing JSON, 
+                            reading, walking directories, and copying files.
+                        </div>
+                        <div class="code-block">
+// Create directories (atomic)
+Path dir = Paths.get("data/output");
+Files.createDirectories(dir);
+
+// Write CSV file
+Path csvFile = dir.resolve("results.csv");
+List&lt;String&gt; lines = results.stream()
+    .map(r -&gt; r.studentId() + "," + r.score())
+    .toList();
+Files.write(csvFile, lines);
+
+// Write JSON file
+Path jsonFile = dir.resolve("data.json");
+String json = "[...student objects...]";
+Files.write(jsonFile, json.getBytes());
+
+// Read all lines
+List&lt;String&gt; allLines = Files.readAllLines(csvFile);
+
+// Walk directory tree
+Files.walk(dir)
+    .filter(Files::isRegularFile)
+    .forEach(file -&gt; System.out.println(file));
+
+// Copy file
+Path backup = dir.resolve("backup");
+Files.copy(csvFile, backup, 
+    StandardCopyOption.REPLACE_EXISTING);
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "NIO2" option. Shows:<br>
+                            1) Creates data/output directory<br>
+                            2) Writes students.csv, results.csv, modules.json<br>
+                            3) Reads back and verifies contents<br>
+                            4) Lists all files created (walk directory)<br>
+                            5) Copies files with REPLACE_EXISTING option
+                        </div>
+                        <div class="pro-tip">NIO2 is non-blocking and atomic. Use Files for simple operations, not BufferedReader.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 8:00-8:45: A3 Localisation -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 8:00-8:45 (45 seconds)</div>
+                        <div class="feature-title">A3️⃣ Localisation: ResourceBundle, Locale, NumberFormat</div>
+                        <div class="category-badge advanced">ADVANCED #3</div>
+                        <div class="feature-description">
+                            Demonstrate internationalization (i18n) with multiple languages and locales. 
+                            Shows ResourceBundle, Locale switching, and number formatting.
+                        </div>
+                        <div class="code-block">
+// Load English messages
+ResourceBundle messages = ResourceBundle.getBundle(
+    "messages", Locale.ENGLISH);
+String greeting = messages.getString("greeting");
+
+// Load Irish messages
+ResourceBundle gaeilge = ResourceBundle.getBundle(
+    "messages", new Locale("ga", "IE"));
+String cumracht = gaeilge.getString("greeting");
+
+// Load French messages
+ResourceBundle francais = ResourceBundle.getBundle(
+    "messages", Locale.FRENCH);
+String bonjour = francais.getString("greeting");
+
+// Number formatting by locale
+NumberFormat nf_en = NumberFormat.getInstance(Locale.ENGLISH);
+System.out.println(nf_en.format(1234.56)); // 1,234.56
+
+NumberFormat nf_fr = NumberFormat.getInstance(Locale.FRENCH);
+System.out.println(nf_fr.format(1234.56)); // 1 234,56
+
+// Currency formatting
+NumberFormat currency = 
+    NumberFormat.getCurrencyInstance(Locale.US);
+System.out.println(currency.format(99.99)); // $99.99
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Localisation" option. Shows:<br>
+                            1) Greeting message in English<br>
+                            2) Same message in Irish (Gaeilge)<br>
+                            3) Same message in French<br>
+                            4) Number formatting: English (1,234.56) vs French (1 234,56)<br>
+                            5) Currency symbols change per locale
+                        </div>
+                        <div class="pro-tip">ResourceBundle properties files must match naming: messages_en.properties, messages_fr.properties, messages_ga_IE.properties</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 8:45-9:30: A4 JEP 512 & A5 JEP 513 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 8:45-9:30 (45 seconds)</div>
+                        <div class="feature-title">A4️⃣ JEP 512: Compact Source Files + A5️⃣ JEP 513: Flexible Constructor Bodies</div>
+                        <div class="category-badge advanced">ADVANCED #4 & #5</div>
+                        <div class="feature-description">
+                            Demonstrate Java 25 preview features: instance main method (no static/args) 
+                            and flexible constructor bodies (pre-super statements).
+                        </div>
+                        <div class="code-block">
+// JEP 512: Instance main method (no 'static', no 'String[] args')
+void main() {
+    System.out.println("STUDENT GRADE MANAGER");
+    MenuHandler menu = new MenuHandler();
+    menu.run();
+}
+// This REPLACES: public static void main(String[] args) { }
+
+// JEP 513: Flexible Constructor Bodies
+public class BaseTracker {
+    private String trackerId;
+    private Instant createdAt;
+    
+    public BaseTracker(String id) {
+        // Pre-super statements (before implicit super())
+        System.out.println("Creating tracker: " + id);
+        trackerId = id;
+        createdAt = Instant.now();
+        // Then super() is called implicitly
+    }
+}
+
+public class TrackerManager extends BaseTracker {
+    private List&lt;String&gt; history;
+    
+    public TrackerManager(String id) {
+        // Can initialize before calling super()!
+        super(id);
+        history = new ArrayList&lt;&gt;();
+        System.out.println("Manager initialized");
+    }
+}
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> 
+                            1) Run ExamTrackerApp.java (JEP 512): Shows banner with instance main()<br>
+                            2) Run "JEP 513" option: Shows BaseTracker initialization, then TrackerManager extends it
+                        </div>
+                        <div class="pro-tip">JEP 512 requires --enable-preview flag and Java 25+. JEP 513 allows setup code before super() call.</div>
+                    </div>
+                </div>
+                
+                <!-- MIN 9:30-10:00: E1 & E2 + Summary -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ 9:30-10:00 (30 seconds)</div>
+                        <div class="feature-title">E1️⃣ Scoped Values (JEP 487) + E2️⃣ Stream Gatherers (JEP 485)</div>
+                        <div class="category-badge extra">EXTRA CREDIT #1 & #2</div>
+                        <div class="feature-description">
+                            Demonstrate two cutting-edge Java 25 features: scoped values for thread-safe 
+                            context passing and stream gatherers for advanced stream operations.
+                        </div>
+                        <div class="code-block">
+// E1: Scoped Values (replace ThreadLocal pattern)
+static final ScopedValue&lt;String&gt; USER_CONTEXT = 
+    ScopedValue.newInstance();
+
+ScopedValue.where(USER_CONTEXT, "STU001")
+    .run(() -&gt; {
+        System.out.println(USER_CONTEXT.get()); // "STU001"
+        // Available to all called methods
+    });
+
+// E2: Stream Gatherers (collect + transform)
+results.stream()
+    .gather(Gatherers.windowFixed(3))
+    .forEach(window -&gt; {
+        System.out.println("Window: " + window);
+    });
+
+results.stream()
+    .gather(Gatherers.map(r -&gt; Grade.fromScore(r.score())))
+    .gather(Gatherers.scan(Collectors.counting()))
+    .forEach(System.out::println);
+                        </div>
+                        <div class="proof">
+                            ✅ <strong>PROOF:</strong> Run "Extra Credit" options (13, 14)<br>
+                            1) Scoped Values demo shows context passing<br>
+                            2) Stream Gatherers demo shows windowing and scanning operations
+                        </div>
+                        <div class="pro-tip">Scoped Values are the modern replacement for ThreadLocal. Gatherers enable complex multi-pass stream operations.</div>
+                    </div>
+                </div>
+                
+                <!-- SUMMARY -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="time">⏱️ SUMMARY & KEY TAKEAWAYS</div>
+                        <div class="feature-title">✅ 10-Minute Screencast Complete!</div>
+                        <div class="summary-box">
+                            <h2>What You've Demonstrated</h2>
+                            
+                            <h3 style="color: #0277bd; margin-top: 20px; margin-bottom: 10px;">✓ Fundamentals (8 Features)</h3>
+                            <p style="margin-bottom: 15px;">
+                                <strong>F1:</strong> Comparator chains (sorting) •
+                                <strong>F2:</strong> Functional interfaces (lambdas) •
+                                <strong>F3:</strong> Terminal operations •
+                                <strong>F4:</strong> Collectors •
+                                <strong>F5:</strong> Intermediate operations •
+                                <strong>F6:</strong> Switch expressions & pattern matching •
+                                <strong>F7:</strong> Sealed classes & records •
+                                <strong>F8:</strong> Date/Time API
+                            </p>
+                            
+                            <h3 style="color: #c2185b; margin-top: 20px; margin-bottom: 10px;">✓ Advanced (5 Features)</h3>
+                            <p style="margin-bottom: 15px;">
+                                <strong>A1:</strong> Concurrency (ExecutorService, Future) •
+                                <strong>A2:</strong> NIO2 (File I/O) •
+                                <strong>A3:</strong> Localisation (i18n) •
+                                <strong>A4:</strong> JEP 512 (Compact source) •
+                                <strong>A5:</strong> JEP 513 (Flexible constructors)
+                            </p>
+                            
+                            <h3 style="color: #e65100; margin-top: 20px; margin-bottom: 10px;">✓ Extra Credit (2 Features)</h3>
+                            <p style="margin-bottom: 15px;">
+                                <strong>E1:</strong> Scoped Values (JEP 487) •
+                                <strong>E2:</strong> Stream Gatherers (JEP 485)
+                            </p>
+                            
+                            <div class="summary-stats">
+                                <div class="stat-card">
+                                    <div class="stat-number">15</div>
+                                    <div class="stat-label">Distinct Features</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">10</div>
+                                    <div class="stat-label">Minutes (Time Budget)</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">40-60</div>
+                                    <div class="stat-label">Seconds Per Feature</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number">∞</div>
+                                    <div class="stat-label">Learning Value</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCREENCAST TIPS -->
+        <div class="timeline-container" style="background: #f5f5f5; border-top: 2px solid #ddd;">
+            <h2 style="color: #333; margin-bottom: 25px;">🎥 Screencast Recording Tips</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">📝 Preparation</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ Compile with <code style="background: #f0f0f0; padding: 2px 6px;">--enable-preview --source 25</code></li>
+                        <li style="margin: 8px 0;">✓ Have IDE zoomed to 150% for visibility</li>
+                        <li style="margin: 8px 0;">✓ Close all distracting windows</li>
+                        <li style="margin: 8px 0;">✓ Run app once to verify all features work</li>
+                        <li style="margin: 8px 0;">✓ Script the key points (without reading)</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">🎙️ Narration</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ Speak clearly, explain <strong>why</strong> not just <strong>what</strong></li>
+                        <li style="margin: 8px 0;">✓ Use timestamps: "At 2 minutes, we see..."</li>
+                        <li style="margin: 8px 0;">✓ Highlight output proving the concept works</li>
+                        <li style="margin: 8px 0;">✓ For each feature, show: code → execution → proof</li>
+                        <li style="margin: 8px 0;">✓ Pause for 2-3 seconds on key output</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">⏱️ Timing Strategy</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ 45 seconds per fundamental (8 × 45s = 6 min)</li>
+                        <li style="margin: 8px 0;">✓ 45 seconds per advanced (5 × 45s = 3.75 min)</li>
+                        <li style="margin: 8px 0;">✓ 15 seconds per extra credit (2 × 15s = 0.25 min)</li>
+                        <li style="margin: 8px 0;">✓ Buffer: 30 seconds intro/outro</li>
+                        <li style="margin: 8px 0;">✓ <strong>Total: ~10:00 minutes</strong></li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">💾 Recording Setup</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ Use OBS Studio, ScreenFlow, or Camtasia</li>
+                        <li style="margin: 8px 0;">✓ Record at 1080p, 30 fps (smaller file)</li>
+                        <li style="margin: 8px 0;">✓ Use system audio + microphone</li>
+                        <li style="margin: 8px 0;">✓ Test audio levels before starting</li>
+                        <li style="margin: 8px 0;">✓ Do a dry run—record practice takes</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">✨ During Recording</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ Move mouse slowly and deliberately</li>
+                        <li style="margin: 8px 0;">✓ Click menu items and show output clearly</li>
+                        <li style="margin: 8px 0;">✓ Let output finish rendering before moving on</li>
+                        <li style="margin: 8px 0;">✓ Use keyboard shortcuts (⌘A, ⌘C, ⌘V)</li>
+                        <li style="margin: 8px 0;">✓ If mistake: pause, ctrl+z, resume</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">✂️ Post-Production</h3>
+                    <ul style="list-style: none; color: #555;">
+                        <li style="margin: 8px 0;">✓ Trim intro/outro silence</li>
+                        <li style="margin: 8px 0;">✓ Normalize audio to -1dB</li>
+                        <li style="margin: 8px 0;">✓ Add lower third: "Feature X: [title]"</li>
+                        <li style="margin: 8px 0;">✓ Add key code snippets as overlay text</li>
+                        <li style="margin: 8px 0;">✓ Export as MP4 H.264 for GitHub/YouTube</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RUNTIME PROOF COMMANDS -->
+        <div class="timeline-container" style="background: white; border-top: 2px solid #ddd; padding: 40px;">
+            <h2 style="color: #333; margin-bottom: 25px; text-align: center;">🖥️ Running the Application</h2>
+            
+            <div style="background: #282c34; color: #abb2bf; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.95em; margin-bottom: 20px;">
+                <div style="color: #61dafb; margin-bottom: 10px;">// Option A: JEP 512 Compact Source (Recommended)</div>
+                <div style="margin-bottom: 15px;">$ cd src/main/java<br>$ java --enable-preview --source 25 ExamTrackerApp.java</div>
+                
+                <div style="color: #61dafb; margin-bottom: 10px; margin-top: 20px;">// Option B: Traditional Compilation</div>
+                <div>$ cd src/main/java<br>$ javac --enable-preview --source 25 -d ../../../out \<br>&nbsp;&nbsp;com/gradetracker/model/*.java \<br>&nbsp;&nbsp;com/gradetracker/service/*.java \<br>&nbsp;&nbsp;com/gradetracker/util/*.java \<br>&nbsp;&nbsp;com/gradetracker/ui/*.java \<br>&nbsp;&nbsp;com/gradetracker/Main.java<br>$ cd ../../../out<br>$ java --enable-preview -cp . com.gradetracker.Main</div>
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 15px; border-left: 4px solid #4caf50; border-radius: 4px; color: #2e7d32;">
+                <strong>✅ REQUIREMENTS:</strong> Java 25 (Early Access) from <a href="https://jdk.java.net/25/" style="color: #00695c; text-decoration: underline;">jdk.java.net/25</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Student Grade Manager OOP2 Assignment</strong></p>
+            <p>Student: Absar Ahammad Shaik | ID: A00336136</p>
+            <p>Module: Object Oriented Programming 2 | TUS - Technological University of the Shannon</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">Generated screencast guide for 10-minute demonstration | All features with code logic and execution proofs</p>
+        </footer>
+    </div>
+</body>
+</html>
