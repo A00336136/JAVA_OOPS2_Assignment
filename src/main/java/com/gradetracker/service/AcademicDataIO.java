@@ -1,5 +1,6 @@
 package com.gradetracker.service;
 
+import com.gradetracker.model.Module;
 import com.gradetracker.model.*;
 
 import java.io.IOException;

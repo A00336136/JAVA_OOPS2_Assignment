@@ -1,5 +1,6 @@
 package com.gradetracker.service;
 
+import com.gradetracker.model.Module;
 import com.gradetracker.model.*;
 
 import java.util.*;
@@ -26,6 +27,7 @@ public class AcademicAnalyticsService {
     }
 
     // F3: Terminal Operations
+
 
     /** min — lowest score across all results */
     public Optional<Result> lowestResult() {

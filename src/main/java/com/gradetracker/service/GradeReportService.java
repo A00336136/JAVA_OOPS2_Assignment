@@ -42,6 +42,7 @@ public class GradeReportService {
                 .toList();
     }
 
+
     // Sort results by score descending, then by student ID
     public List<Result> resultsByScoreDesc() {
         return results.stream()
