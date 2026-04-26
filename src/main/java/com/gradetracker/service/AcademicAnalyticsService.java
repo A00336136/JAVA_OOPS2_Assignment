@@ -28,6 +28,7 @@ public class AcademicAnalyticsService {
 
     // F3: Terminal Operations
 
+
     /** min — lowest score across all results */
     public Optional<Result> lowestResult() {
         return results.stream()
